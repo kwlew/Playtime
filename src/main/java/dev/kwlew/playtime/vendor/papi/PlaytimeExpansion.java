@@ -1,6 +1,6 @@
 package dev.kwlew.playtime.vendor.papi;
 
-import dev.kwlew.playtime.managers.PlaytimeTracker;
+import dev.kwlew.playtime.managers.playtime.PlaytimeTracker;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.plugin.java.JavaPlugin;

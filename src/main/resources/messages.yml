@@ -1,0 +1,28 @@
+# Playtime messages, MiniMessage format: https://docs.advntr.dev/minimessage/format.html
+# <prefix> expands to the prefix below. Set any message to "" to silence it.
+
+prefix: "<gradient:{accent}:{glow}><bold>Playtime</bold></gradient> <{trim}>• </{trim}>"
+
+# Use these in messages as <{name}>.
+colors:
+  accent: "#FFD88E"
+  glow: "#FFAC68"
+  leaf: "#BCE29D"
+  cream: "#FFF1D6"
+  muted: "#CEBBA6"
+  trim: "#927865"
+  danger: "#FF9487"
+
+general:
+  players-only: "<prefix><{danger}>That command can only be used by a player."
+
+playtime:
+  total: "<prefix><{muted}>You have played for <{cream}><time></{cream}>."
+
+afk:
+  paused: "<prefix><{muted}>You are AFK. Your playtime is <{cream}>paused</{cream}>."
+  resumed: "<prefix><{leaf}>Welcome back. Your playtime is counting again."
+
+admin:
+  reloaded: "<prefix><{leaf}>Configuration reloaded."
+  reload-failed: "<prefix><{danger}>Reload failed. <reason>. Check the console for details."

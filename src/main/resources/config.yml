@@ -1,0 +1,10 @@
+# Playtime configuration. Apply changes with /playtime reload.
+
+# Don't change this, Playtime uses it to update this file.
+config-version: 1
+
+# How often online players are saved, in minutes. Minimum 1.
+autosave-minutes: 5
+
+# Minutes without real activity before playtime pauses. That idle time isn't counted. 0 disables it.
+afk-timeout-minutes: 5

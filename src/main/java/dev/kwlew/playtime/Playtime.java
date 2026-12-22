@@ -1,9 +1,11 @@
 package dev.kwlew.playtime;
 
+import dev.kwlew.playtime.command.PlaytimeCommand;
 import dev.kwlew.playtime.kernel.Bootstrap;
 import dev.kwlew.playtime.listener.player.PlayerJoinListener;
 import dev.kwlew.playtime.listener.player.PlayerQuitListener;
-import dev.kwlew.playtime.managers.PlaytimeTracker;
+import dev.kwlew.playtime.managers.afk.AfkManager;
+import dev.kwlew.playtime.managers.playtime.PlaytimeTracker;
 import dev.kwlew.playtime.vendor.Telemetry;
 import dev.kwlew.playtime.vendor.papi.PAPI;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -22,8 +24,6 @@ public final class Playtime extends JavaPlugin {
             return;
         }
 
-        saveDefaultConfig();
-
         try {
             bootstrap = new Bootstrap(this.getLogger());
             bootstrap.init(services -> {
@@ -33,8 +33,10 @@ public final class Playtime extends JavaPlugin {
                 services.resolve(PAPI.class);
                 services.resolve(PlayerJoinListener.class);
                 services.resolve(PlayerQuitListener.class);
+                services.resolve(PlaytimeCommand.class);
 
                 services.resolve(PlaytimeTracker.class);
+                services.resolve(AfkManager.class);
             });
         } catch (Throwable ex) {
             getLogger().severe(ex.getMessage());
@@ -49,7 +51,7 @@ public final class Playtime extends JavaPlugin {
     @Override
     public void onDisable() {
         getLogger().info("Disabling Playtime!");
-        bootstrap.shutdown();
+        if (bootstrap != null) bootstrap.shutdown();
     }
 
     private void logStartupTime() {

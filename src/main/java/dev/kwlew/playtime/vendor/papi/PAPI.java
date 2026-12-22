@@ -1,7 +1,7 @@
 package dev.kwlew.playtime.vendor.papi;
 
 import dev.kwlew.playtime.kernel.LifecycleComponent;
-import dev.kwlew.playtime.managers.PlaytimeTracker;
+import dev.kwlew.playtime.managers.playtime.PlaytimeTracker;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class PAPI implements LifecycleComponent {

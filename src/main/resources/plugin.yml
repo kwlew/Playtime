@@ -10,5 +10,5 @@ load: POSTWORLD
 authors: [ kwlew ]
 website: https://kwlew.dev
 
-soft-depend:
+softdepend:
   - PlaceholderAPI

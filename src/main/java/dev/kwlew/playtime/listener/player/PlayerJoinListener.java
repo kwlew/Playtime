@@ -1,7 +1,7 @@
 package dev.kwlew.playtime.listener.player;
 
 import dev.kwlew.playtime.listener.ListenerComponent;
-import dev.kwlew.playtime.managers.PlaytimeTracker;
+import dev.kwlew.playtime.managers.playtime.PlaytimeTracker;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -29,7 +29,7 @@ public class PlayerJoinListener implements ListenerComponent {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
 
-        playtimes.putSession(uuid, System.nanoTime());
+        playtimes.startSession(uuid);
     }
 
 }
