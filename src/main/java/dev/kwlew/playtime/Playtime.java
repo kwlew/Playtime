@@ -2,6 +2,10 @@ package dev.kwlew.playtime;
 
 import dev.kwlew.playtime.kernel.Bootstrap;
 import dev.kwlew.playtime.listener.player.PlayerJoinListener;
+import dev.kwlew.playtime.listener.player.PlayerQuitListener;
+import dev.kwlew.playtime.managers.PlaytimeTracker;
+import dev.kwlew.playtime.vendor.Telemetry;
+import dev.kwlew.playtime.vendor.papi.PAPI;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Playtime extends JavaPlugin {
@@ -25,7 +29,12 @@ public final class Playtime extends JavaPlugin {
             bootstrap.init(services -> {
                 services.register(JavaPlugin.class, this);
                 services.register(Playtime.class, this);
+                services.resolve(Telemetry.class);
+                services.resolve(PAPI.class);
                 services.resolve(PlayerJoinListener.class);
+                services.resolve(PlayerQuitListener.class);
+
+                services.resolve(PlaytimeTracker.class);
             });
         } catch (Throwable ex) {
             getLogger().severe(ex.getMessage());
