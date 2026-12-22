@@ -1,0 +1,11 @@
+name: Playtime
+description: $description
+prefix: PLAYTIME
+version: '${version}'
+
+main: dev.kwlew.playtime.Playtime
+api-version: '26.4.1'
+load: POSTWORLD
+
+authors: [ kwlew ]
+website: https://kwlew.dev

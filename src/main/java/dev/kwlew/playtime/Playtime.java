@@ -1,0 +1,51 @@
+package dev.kwlew.playtime;
+
+import dev.kwlew.playtime.kernel.Bootstrap;
+import dev.kwlew.playtime.listener.player.PlayerJoinListener;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public final class Playtime extends JavaPlugin {
+
+    private long start;
+    private Bootstrap bootstrap;
+
+    @Override
+    public void onEnable() {
+        start = System.currentTimeMillis();
+        if (!VersionSupport.supports(getServer().getBukkitVersion())) {
+            getLogger().severe("This version is not supported by Playtime!");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        saveDefaultConfig();
+
+        try {
+            bootstrap = new Bootstrap(this.getLogger());
+            bootstrap.init(services -> {
+                services.register(JavaPlugin.class, this);
+                services.register(Playtime.class, this);
+                services.resolve(PlayerJoinListener.class);
+            });
+        } catch (Throwable ex) {
+            getLogger().severe(ex.getMessage());
+
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        logStartupTime();
+    }
+
+    @Override
+    public void onDisable() {
+        getLogger().info("Disabling Playtime!");
+        bootstrap.shutdown();
+    }
+
+    private void logStartupTime() {
+        long time = System.currentTimeMillis() - start;
+
+        getLogger().info("Playtime enabled! (Took " + time + "ms)");
+    }
+}
