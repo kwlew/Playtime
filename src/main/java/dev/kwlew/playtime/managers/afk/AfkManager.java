@@ -1,32 +1,21 @@
 package dev.kwlew.playtime.managers.afk;
 
-import dev.kwlew.playtime.listener.ListenerComponent;
+import dev.kwlew.playtime.kernel.LifecycleComponent;
 import dev.kwlew.playtime.managers.files.ConfigManager;
 import dev.kwlew.playtime.managers.message.Messages;
 import dev.kwlew.playtime.managers.playtime.PlaytimeTracker;
-import io.papermc.paper.event.player.AsyncChatEvent;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Location;
 import org.bukkit.entity.Minecart;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.player.PlayerCommandPreprocessEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.event.player.PlayerRespawnEvent;
-import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-public class AfkManager implements ListenerComponent {
+public class AfkManager implements LifecycleComponent {
 
     private static final long CHECK_TICKS = 20L;
 
@@ -46,7 +35,6 @@ public class AfkManager implements ListenerComponent {
 
     @Override
     public void start() {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
         plugin.getServer().getScheduler().runTaskTimer(plugin,
                 () -> plugin.getServer().getOnlinePlayers().forEach(this::check), CHECK_TICKS, CHECK_TICKS);
     }
@@ -79,52 +67,18 @@ public class AfkManager implements ListenerComponent {
         }
     }
 
-    private void recordAction(UUID uuid, Object action) {
+    public void recordAction(UUID uuid, Object action) {
         ActivityHistory history = histories.get(uuid);
         if (history != null) history.recordAction(action, System.nanoTime());
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onChat(AsyncChatEvent event) {
-        UUID uuid = event.getPlayer().getUniqueId();
-        String letters = PlainTextComponentSerializer.plainText().serialize(event.originalMessage())
-                .toLowerCase(Locale.ROOT)
-                .replaceAll("[^\\p{L}]", "");
-
-        plugin.getServer().getScheduler().runTask(plugin, () -> recordAction(uuid, letters));
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onCommand(PlayerCommandPreprocessEvent event) {
-        String label = event.getMessage().split(" ", 2)[0].toLowerCase(Locale.ROOT);
-        recordAction(event.getPlayer().getUniqueId(), label);
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onInventoryClick(InventoryClickEvent event) {
-        recordAction(event.getWhoClicked().getUniqueId(),
-                List.of(event.getView().getType(), event.getRawSlot(), event.getClick()));
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onTeleport(PlayerTeleportEvent event) {
-        forgetLook(event.getPlayer());
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onRespawn(PlayerRespawnEvent event) {
-        forgetLook(event.getPlayer());
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onQuit(PlayerQuitEvent event) {
-        UUID uuid = event.getPlayer().getUniqueId();
+    public void forget(UUID uuid) {
         histories.remove(uuid);
         afk.remove(uuid);
     }
 
-    private void forgetLook(Player player) {
-        ActivityHistory history = histories.get(player.getUniqueId());
+    public void forgetLook(UUID uuid) {
+        ActivityHistory history = histories.get(uuid);
         if (history != null) history.forgetLook();
     }
 

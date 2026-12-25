@@ -2,6 +2,7 @@ package dev.kwlew.playtime;
 
 import dev.kwlew.playtime.command.PlaytimeCommand;
 import dev.kwlew.playtime.kernel.Bootstrap;
+import dev.kwlew.playtime.listener.player.PlayerAFKMonitor;
 import dev.kwlew.playtime.listener.player.PlayerJoinListener;
 import dev.kwlew.playtime.listener.player.PlayerQuitListener;
 import dev.kwlew.playtime.managers.afk.AfkManager;
@@ -37,6 +38,7 @@ public final class Playtime extends JavaPlugin {
 
                 services.resolve(PlaytimeTracker.class);
                 services.resolve(AfkManager.class);
+                services.resolve(PlayerAFKMonitor.class);
             });
         } catch (Throwable ex) {
             getLogger().severe(ex.getMessage());

@@ -15,9 +15,11 @@ colors:
 
 general:
   players-only: "<prefix><{danger}>That command can only be used by a player."
+  player-not-found: "<prefix><{danger}>Player <player> was not found."
 
 playtime:
   total: "<prefix><{muted}>You have played for <{cream}><time></{cream}>."
+  other: "<prefix><{cream}><player></{cream}><{muted}> has played for <{cream}><time></{cream}>."
 
 afk:
   paused: "<prefix><{muted}>You are AFK. Your playtime is <{cream}>paused</{cream}>."

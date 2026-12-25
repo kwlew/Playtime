@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.regex.Pattern;
 
@@ -36,7 +37,7 @@ public class Messages {
         if (!file.exists()) plugin.saveResource(FILE_NAME, false);
 
         YamlConfiguration loaded = new YamlConfiguration();
-        try (Reader bundled = new InputStreamReader(plugin.getResource(FILE_NAME), StandardCharsets.UTF_8)) {
+        try (Reader bundled = new InputStreamReader(Objects.requireNonNull(plugin.getResource(FILE_NAME)), StandardCharsets.UTF_8)) {
             loaded.load(file);
             loaded.setDefaults(YamlConfiguration.loadConfiguration(bundled));
         } catch (IOException | InvalidConfigurationException ex) {
